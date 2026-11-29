@@ -3,8 +3,8 @@
 {% block content %}
 <p class="eyebrow">Foundations</p>
 <h1>Voice &amp; Tone</h1>
-<p class="lede">Material Weakness speaks with confidence, warmth and no specific commitments.
-  Paste any sentence to see whether it's on brand.</p>
+<p class="lede">Material Weakness sounds confident and friendly, and it never promises anything
+  specific. Paste a sentence to see if it's on brand.</p>
 <pre class="ascii-field ascii-strip" data-rows="5" data-trend="flat" data-seed="9" aria-hidden="true"></pre>
 
 <div class="voice-tool">
@@ -36,8 +36,9 @@
   <div class="dont"><h4>Don't</h4><p>"We're laying people off."</p></div>
 </div>
 
-<p class="truth-note">What actually happened: the score combines FinBERT's sentiment label with
-  counts of hedge words and corporate jargon. The sentiment engine in use is shown with each result.</p>
+<p class="truth-note">What actually happened: FinBERT decides whether the sentence sounds positive,
+  neutral or negative. Then hedge words like "may" and "anticipate" add points, and so do buzzwords
+  like "synergy". The small print under each score says which engine answered.</p>
 {% endblock %}
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/voice.js') }}"></script>

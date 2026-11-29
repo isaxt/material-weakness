@@ -4,8 +4,8 @@ const $ = (id) => document.getElementById(id);
 let termChart = null;
 let appChart = null;
 
-const fmt = (v, suffix = '') => (v === null || v === undefined ? '—' : `${v}${suffix}`);
-const signed = (v) => (v === null || v === undefined ? '—' : `${v > 0 ? '+' : ''}${v}%`);
+const fmt = (v, suffix = '') => (v === null || v === undefined ? '--' : `${v}${suffix}`);
+const signed = (v) => (v === null || v === undefined ? '--' : `${v > 0 ? '+' : ''}${v}%`);
 const rows = (pairs) => pairs.map(([k, v, cls = '']) => `<tr><td>${k}</td><td class="${cls}">${v}</td></tr>`).join('');
 const tone = (v) => (v > 0 ? 'up' : v < 0 ? 'down' : '');
 
@@ -25,10 +25,10 @@ async function load() {
     ['52W HIGH', `$${s.high_52w}`],
     ['52W LOW', `$${s.low_52w}`],
     ['UP DAYS', fmt(s.up_days_pct, '%')],
-    ['AVG VOL (1M)', s.avg_volume ? s.avg_volume.toLocaleString() : '—'],
+    ['AVG VOL (1M)', s.avg_volume ? s.avg_volume.toLocaleString() : '--'],
   ]);
   $('term-model').innerHTML = s.model ? rows([
-    ['NEXT CLOSE (MODEL)', s.forecast_next ? `$${s.forecast_next}` : '—'],
+    ['NEXT CLOSE (MODEL)', s.forecast_next ? `$${s.forecast_next}` : '--'],
     ['TEST MSE', s.model.test_mse],
     ['BASELINE MSE', s.model.baseline_mse],
     ['DIRECTION ACC.', `${(s.model.direction_accuracy * 100).toFixed(1)}%`],

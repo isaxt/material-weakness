@@ -1,34 +1,36 @@
 {
-  "source": "Sample sentences written in 10-K style",
+  "source": "Twitter Financial News Sentiment (Hugging Face)",
   "engine": "finbert",
-  "n": 40,
+  "n": 300,
+  "accuracy": 0.7,
+  "baseline": 0.61,
   "palette": [
     {
       "name": "Guidance Green",
       "hex": "#00B37E",
-      "usage": "Headlines, growth figures, anything above last quarter.",
+      "usage": "For headlines, growth numbers, and anything that beat last quarter.",
       "label": "positive",
-      "share": 0.375,
-      "count": 15,
-      "example": "Net revenue increased 18% compared to the prior year, driven by strong demand for our core products."
+      "share": 0.213,
+      "count": 64,
+      "example": "Volvo Cars posts rise in fourth-quarter profit, helped by cost cuts and sales growth"
     },
     {
       "name": "Cautious Optimism Blue",
       "hex": "#2337E6",
-      "usage": "Body copy, risk factors, forward-looking statements.",
+      "usage": "For body copy, risk factors and forward-looking statements.",
       "label": "neutral",
-      "share": 0.25,
-      "count": 10,
-      "example": "A significant portion of our revenue is derived from a limited number of customers."
+      "share": 0.55,
+      "count": 165,
+      "example": "Three Things You Should Check Before Buying Avery Dennison Corporation (NYSE:AVY) For Its Dividend"
     },
     {
       "name": "Write-Down Red",
       "hex": "#E5484D",
-      "usage": "Reserved for competitors. Use sparingly, at 8pt or smaller.",
+      "usage": "Save it for competitors. If you have to use it, keep it under 8pt.",
       "label": "negative",
-      "share": 0.375,
-      "count": 15,
-      "example": "Operating income declined primarily due to higher input costs."
+      "share": 0.237,
+      "count": 71,
+      "example": "Abiomed down 8% on guidance cut"
     }
   ]
 }

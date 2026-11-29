@@ -3,9 +3,9 @@
 {% block body_class %}page-spin{% endblock %}
 {% block content %}
 <p class="eyebrow">Components · Spin Dashboard</p>
-<h1>One dataset. Four narratives.</h1>
-<p class="lede">Choose a mood, or type a headline and let FinBERT choose for you.
-  The data never changes. The story always does.</p>
+<h1>Same numbers, four stories</h1>
+<p class="lede">Pick a stock and a mood. The prices underneath stay the same, and only the way
+  they're shown changes. You can also type a headline and let FinBERT pick the mood.</p>
 <pre class="ascii-field ascii-strip" data-rows="5" data-trend="up" data-seed="31" aria-hidden="true"></pre>
 
 <div class="controls">
@@ -23,7 +23,7 @@
 
 <div class="headline-box">
   <input id="headline" type="text" placeholder="Or paste a news headline, e.g. &quot;Company misses earnings, cuts guidance&quot;">
-  <button id="headline-go" class="btn btn-ghost">Let FinBERT pick the mood</button>
+  <button id="headline-go" class="btn btn-ghost">Let FinBERT pick</button>
   <p id="sentiment-readout" class="mono small"></p>
 </div>
 
@@ -38,7 +38,7 @@
 
 <div class="spin-notes">
   <div id="tricks-box" class="tricks hidden">
-    <h3>Design techniques used</h3>
+    <h3>Tricks on this chart</h3>
     <ul id="tricks"></ul>
   </div>
   <div class="truth-note" id="truth"></div>

@@ -3,9 +3,10 @@
 {% block body_class %}page-neobank{% endblock %}
 {% block content %}
 <p class="eyebrow">Components · Neobank Mode</p>
-<h1>Market news, made emotionally appropriate.</h1>
-<p class="lede">Paste a financial headline. FinBERT reads it, and the app responds the way
-  fintech apps do: celebration for good news, affirmations for bad.</p>
+<h1>Market news, but gentle</h1>
+<p class="lede">Paste a financial headline, or grab a random real one from the dataset. FinBERT
+  reads it and the app reacts the way fintech apps do, with confetti for good news and a pep talk
+  for bad.</p>
 <pre class="ascii-field ascii-strip" data-rows="5" data-trend="up" data-seed="13" aria-hidden="true"></pre>
 
 <div class="neobank-layout">
@@ -18,6 +19,7 @@
       <button class="chip-btn" data-text="Stock hits all-time high on strong AI demand">Great day</button>
     </div>
     <button id="nb-go" class="btn btn-primary">Send to app</button>
+    <button id="nb-random" class="btn btn-ghost">Random real headline</button>
     <p id="nb-readout" class="mono small"></p>
   </div>
 
@@ -36,8 +38,8 @@
   </div>
 </div>
 
-<p class="truth-note" id="nb-truth">What actually happened: the app's reaction is chosen only from
-  the headline's sentiment label. It knows nothing about your money.</p>
+<p class="truth-note" id="nb-truth">What actually happened: the app only looks at the headline's
+  sentiment label. It has no idea what's in your account.</p>
 {% endblock %}
 {% block scripts %}
 <script src="{{ url_for('static', filename='vendor/confetti.browser.js') }}"></script>

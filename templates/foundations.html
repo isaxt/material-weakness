@@ -3,8 +3,8 @@
 {% block content %}
 <p class="eyebrow">Foundations</p>
 <h1>Color</h1>
-<p class="lede">Our palette isn't chosen. It's <em>earned</em>. Each color's weight comes from how
-  often corporate filings actually sound that way, as scored by FinBERT.</p>
+<p class="lede">The colors are sized by data. FinBERT read a batch of real finance tweets, and each
+  color gets as much of the bar as its mood got.</p>
 <pre class="ascii-field ascii-strip" data-rows="5" data-trend="flat" data-seed="5" aria-hidden="true"></pre>
 
 {% if palette %}
@@ -20,8 +20,8 @@
       <div class="swatch">
         <div class="chip" style="background: {{ c.hex }}"></div>
         <h3>{{ c.name }}</h3>
-        <p class="mono">{{ c.hex }} · --bull-{{ c.label }}</p>
-        <p class="share"><strong>{{ (c.share * 100)|round|int }}%</strong> of sampled sentences
+        <p class="mono">{{ c.hex }} · --mw-{{ c.label }}</p>
+        <p class="share"><strong>{{ (c.share * 100)|round|int }}%</strong> of the texts
           ({{ c.count }} of {{ palette.n }})</p>
         <p>{{ c.usage }}</p>
         {% if c.example %}
@@ -31,13 +31,15 @@
     {% endfor %}
   </div>
 
-  <p class="truth-note">What actually happened: {{ palette.n }} sentences from
+  <p class="truth-note">What actually happened: {{ palette.n }} texts from
     <em>{{ palette.source }}</em>, scored by
-    {{ "FinBERT (ProsusAI/finbert)" if palette.engine == "finbert" else "the backup word list (FinBERT wasn't loaded)" }}.
-    Rebuild with <code>python scripts/build_palette.py</code>.</p>
+    {{ "FinBERT (ProsusAI/finbert)" if palette.engine == "finbert" else "a backup word list, because FinBERT wasn't downloaded" }}.
+    {% if palette.accuracy %}People had already labeled these tweets, and {{ "FinBERT" if palette.engine == "finbert" else "the word list" }} agreed with them
+    {{ (palette.accuracy * 100)|round|int }}% of the time. Always guessing the most common label would
+    get {{ (palette.baseline * 100)|round|int }}%.{% endif %}</p>
 {% else %}
   <div class="empty">
-    <p>No palette yet. Run <code>python scripts/build_palette.py</code> to generate it from 10-K sentences.</p>
+    <p>No palette yet. Run <code>python3 start.py</code> and it gets built for you.</p>
   </div>
 {% endif %}
 

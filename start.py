@@ -2,8 +2,8 @@
 
     python3 start.py
 
-The first run installs packages, downloads stock prices, trains the forecaster, downloads
-FinBERT (~440 MB) and builds the color palette. Later runs skip anything already done and start
+The first run installs packages, downloads stock prices, trains the forecaster, and downloads
+FinBERT (~440 MB) plus the Hugging Face tweet dataset before building the color palette. Later runs skip anything already done and start
 in a few seconds. Press Ctrl+C to stop the site.
 """
 import importlib
@@ -91,9 +91,9 @@ else:
     print("      no trained model yet; the AI outlook line will be hidden")
 
 # 4. FinBERT ----------------------------------------------------------------
-step(4, "FinBERT")
+step(4, "FinBERT and the tweet dataset")
 sys.path.insert(0, str(ROOT))
-from ml import finbert  # noqa: E402
+from ml import dataset, finbert  # noqa: E402
 
 if finbert.is_downloaded():
     print("      ready")
@@ -105,12 +105,19 @@ else:
     except Exception as err:
         print(f"      couldn't download FinBERT ({err}).\n      The site will use a simple word list "
               "instead; run python3 start.py again when you're online.")
+if not dataset.is_downloaded():
+    try:
+        dataset.download()
+        print(f"      tweet dataset ready ({len(dataset.load())} labeled tweets)")
+    except Exception as err:
+        print(f"      couldn't download the tweet dataset ({err}). The palette will use sample sentences.")
 
 # 5. palette ----------------------------------------------------------------
-step(5, "Color palette")
-engine = json.loads(PALETTE.read_text()).get("engine") if PALETTE.exists() else None
-wanted = "finbert" if finbert.is_downloaded() else "word-list"
-if engine != wanted:
+step(5, "Color palette (this takes a minute the first time)")
+built = json.loads(PALETTE.read_text()) if PALETTE.exists() else {}
+wanted_engine = "finbert" if finbert.is_downloaded() else "word-list"
+wanted_source = "Hugging Face" if dataset.is_downloaded() else "10-K"
+if built.get("engine") != wanted_engine or wanted_source not in built.get("source", ""):
     run_script("build_palette.py")
 else:
     print("      ready")

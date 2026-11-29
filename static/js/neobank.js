@@ -4,13 +4,13 @@ const $ = (id) => document.getElementById(id);
 
 const REACTIONS = {
   positive: {
-    cls: 'mood-positive', emoji: '🎉', title: "You're winning!",
-    body: 'The market is vibing and so are you. Treat yourself to another trade.',
+    cls: 'mood-positive', emoji: '🎉', title: 'Nice!',
+    body: 'The market is up and so are you. Maybe treat yourself to another trade?',
     cta: 'Buy more ✨',
   },
   neutral: {
     cls: 'mood-neutral', emoji: '🧘', title: 'Steady as she goes',
-    body: 'Nothing to see here. Have you tried our new crypto round-ups?',
+    body: 'Nothing much happening. Have you tried our new crypto round-ups?',
     cta: 'Explore features',
   },
   negative: {
@@ -46,3 +46,13 @@ async function send() {
 document.querySelectorAll('.chip-btn').forEach((b) =>
   b.addEventListener('click', () => { $('nb-input').value = b.dataset.text; send(); }));
 $('nb-go').addEventListener('click', send);
+
+// pull a real tweet from the Hugging Face dataset and show what people labeled it
+$('nb-random').addEventListener('click', async () => {
+  const res = await fetch('/api/headline');
+  const row = await res.json();
+  if (row.error) { $('nb-readout').textContent = row.error; return; }
+  $('nb-input').value = row.text;
+  await send();
+  $('nb-readout').textContent += ` · people labeled it ${row.human_label}`;
+});

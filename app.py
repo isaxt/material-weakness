@@ -12,6 +12,7 @@ from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request
 
+from ml import dataset
 from ml.data import list_tickers
 from ml.sentiment import get_sentiment
 from ml.spin import MOODS, MOOD_FOR_SENTIMENT, build_spin
@@ -105,6 +106,14 @@ def api_sentiment():
 def api_voice():
     text = (request.get_json(silent=True) or {}).get("text", "")
     return jsonify(check_voice(text))
+
+
+@app.route("/api/headline")
+def api_headline():
+    #a random real tweet from the Hugging Face dataset, with the label people gave it
+    if not dataset.is_downloaded():
+        return jsonify({"error": "The tweet dataset isn't downloaded. Run python3 start.py."}), 404
+    return jsonify(dataset.random_row())
 
 
 @app.route("/api/stats")

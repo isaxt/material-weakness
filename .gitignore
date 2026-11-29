@@ -1,1 +1,14 @@
+# Python and notebook clutter
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Mac clutter
+.DS_Store
+
+# FinBERT is ~440 MB, over GitHub's 100 MB limit; start.py downloads it
 models/finbert/
+
+# zips made for Colab
+*.zip
