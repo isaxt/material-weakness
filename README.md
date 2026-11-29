@@ -38,7 +38,7 @@ The charts use three years of daily stock prices for AAPL, NVDA, TSLA, JPM and P
 
 The Spin Dashboard draws an "AI outlook" line, and that comes from a small network I built in PyTorch the same way we did in class. It takes the last 10 daily returns and predicts the next one, through layers of 64 and 32 neurons with ReLU in between and MSE loss. The data is split by time, first 80% for training and last 20% for testing, so the model never sees the future.
 
-It barely beats guessing. On the sample data it got the next day's direction right 54.7% of the time, against 52% for always guessing the more common direction, and its test MSE was slightly worse than predicting the average return. That's normal for daily stock moves, and the site leans into it. The dashboard labels the forecast "Very High" confidence while the footnote shows the real test numbers.
+It doesn't beat guessing, and that's the honest result. I trained it in Google Colab on three years of real prices for AAPL, NVDA, TSLA, JPM and PTON. On the test period it got the next day's direction right 49.9% of the time, slightly worse than the 51.0% you'd get by always guessing "up." Its test MSE was 0.879, against 0.766 for just predicting the average return. The training loss kept falling while the test numbers didn't improve, so the model was memorizing noise in the training years rather than learning a pattern. That's normal for daily stock moves, and the site leans into it. The dashboard labels the forecast "Very High" confidence while the footnote shows these numbers.
 
 ## How it got built
 
@@ -60,7 +60,7 @@ After that, I cut the setup down to one command. `start.py` checks what's missin
 
 ## Limits
 
-FinBERT was trained on news sentences, and tweets are shorter and messier, so it gets some of them wrong. The forecaster is a demo, not a trading tool. On my laptop it uses the copy that ships with the repo because PyTorch can't install there. To retrain it on the real prices, open `notebooks/train_forecaster.ipynb` in Google Colab, run it, and copy the new `models/forecaster.npz` back into the project.
+FinBERT was trained on news sentences, and tweets are shorter and messier, so it gets some of them wrong. The forecaster is a demo, not a trading tool. PyTorch won't install on my laptop, so I trained it in Google Colab with `notebooks/train_forecaster.ipynb` and copied the saved weights into `models/`.
 
 ## Project layout
 
