@@ -2,7 +2,7 @@
 {% block title %}Spin Dashboard{% endblock %}
 {% block body_class %}page-spin{% endblock %}
 {% block content %}
-<p class="eyebrow">Components · Spin Dashboard</p>
+<p class="eyebrow">Spin Dashboard</p>
 <h1>Same numbers, four stories</h1>
 <p class="lede">Pick a stock and a mood. The prices underneath stay the same, and only the way
   they're shown changes. You can also type a headline and let FinBERT pick the mood.</p>
@@ -43,7 +43,9 @@
   </div>
   <div class="truth-note" id="truth"></div>
 </div>
+
 {% endblock %}
 {% block scripts %}
+<script src="{{ url_for('static', filename='js/spinchart.js') }}"></script>
 <script src="{{ url_for('static', filename='js/spin.js') }}"></script>
 {% endblock %}

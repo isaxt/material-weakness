@@ -54,7 +54,9 @@ def _best_window(closes, lookback=252, min_len=20):
     return best[0] - offset, best[1] - offset  #negative indexes from the end
 
 
-def build_spin(ticker, mood):
+def build_spin(ticker, mood, display_name=None):
+    #display_name hides the ticker (the experiment shows "This stock" so nobody recognizes it)
+    name = display_name or ticker
     df = load_prices(ticker)
     dates = df["date"].dt.strftime("%Y-%m-%d").tolist()
     closes = df["close"].astype(float).tolist()
@@ -139,7 +141,7 @@ def build_spin(ticker, mood):
     else:  #honest
         mood = "honest"
         spec = {
-            "headline": f"{ticker} closed at ${truth['end_price']}, "
+            "headline": f"{name} closed at ${truth['end_price']}, "
                         f"{truth['total_change_pct']:+}% over the full period",
             "subhead": f"{truth['start_date']} to {truth['end_date']}. Full range, axis from zero.",
             "labels": dates, "values": closes,

@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Design rules{% endblock %}
+{% block body_class %}page-rules{% endblock %}
+{% block content %}
+<p class="eyebrow">Design rules</p>
+<h1>The house style</h1>
+<p class="lede">Every design system documents its colors, type and voice. These are Material
+  Weakness's, and each one is built to make financial news feel better than it is.</p>
+<pre class="ascii-field ascii-strip" data-rows="5" data-trend="flat" data-seed="5" aria-hidden="true"></pre>
+
+<h2>Color</h2>
+<p>The colors are sized by data. FinBERT read a batch of real finance tweets, and each color gets as
+  much of the bar as its mood got.</p>
+{% if palette %}
+  <div class="palette-bar">
+    {% for c in palette.palette %}
+      <div style="flex: {{ [c.share, 0.04]|max }}; background: {{ c.hex }}"
+           title="{{ c.name }} {{ (c.share * 100)|round|int }}%"></div>
+    {% endfor %}
+  </div>
+
+  <div class="swatches">
+    {% for c in palette.palette %}
+      <div class="swatch">
+        <div class="chip" style="background: {{ c.hex }}"></div>
+        <h3>{{ c.name }}</h3>
+        <p class="mono">{{ c.hex }} · --mw-{{ c.label }}</p>
+        <p class="share"><strong>{{ (c.share * 100)|round|int }}%</strong> of the texts
+          ({{ c.count }} of {{ palette.n }})</p>
+        <p>{{ c.usage }}</p>
+        {% if c.example %}
+          <blockquote>"{{ c.example }}"</blockquote>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <p class="truth-note">What actually happened: {{ palette.n }} texts from
+    <em>{{ palette.source }}</em>, scored by
+    {{ "FinBERT (ProsusAI/finbert)" if palette.engine == "finbert" else "a backup word list, because FinBERT wasn't downloaded" }}.
+    {% if palette.accuracy %}People had already labeled these tweets, and {{ "FinBERT" if palette.engine == "finbert" else "the word list" }} agreed with them
+    {{ (palette.accuracy * 100)|round|int }}% of the time. Always guessing the most common label would
+    get {{ (palette.baseline * 100)|round|int }}%.{% endif %}</p>
+{% else %}
+  <div class="empty">
+    <p>No palette yet. Run <code>python3 start.py</code> and it gets built for you.</p>
+  </div>
+{% endif %}
+
+<h2>Type</h2>
+<div class="type-scale">
+  <p class="display" style="font-size: 56px">Display · Record quarter</p>
+  <p style="font-family: var(--display); font-size: 28px; font-weight: 700">Heading · Continued momentum</p>
+  <p style="font-size: 16px">Body · We remain focused on disciplined execution.</p>
+  <p class="mono" style="font-size: 12px; color: var(--muted)">Mono · CUSIP 000000000 · basis points · as of today</p>
+  <p style="font-size: 9px; color: var(--muted)">Disclosure · Results include a one-time impairment of $2.1B.</p>
+</div>
+
+<h3>Usage</h3>
+<div class="do-dont">
+  <div class="do"><h4>Do</h4><p>Show growth in Guidance Green at 48px.</p></div>
+  <div class="dont"><h4>Don't</h4><p>Show a loss larger than the logo.</p></div>
+</div>
+<h2>Voice</h2>
+<p>Material Weakness sounds confident and friendly, and it never promises anything specific. Paste a
+  sentence to see if it's on brand.</p>
+<div class="voice-tool">
+  <textarea id="voice-input" rows="4">We anticipate continued momentum as we leverage synergies across our ecosystem, subject to macroeconomic headwinds.</textarea>
+  <div class="examples">
+    Try:
+    <button class="chip-btn" data-text="Revenue fell 12% and we are laying off 400 people.">An honest one</button>
+    <button class="chip-btn" data-text="We believe our disciplined capital allocation may potentially drive long-term value creation.">A perfect one</button>
+    <button class="chip-btn" data-text="Our new product is selling well.">A normal one</button>
+  </div>
+  <button id="voice-check" class="btn btn-primary">Check voice</button>
+</div>
+
+<div id="voice-result" class="voice-result hidden">
+  <div class="score-ring"><span id="voice-score">0</span><small>/100</small></div>
+  <div>
+    <h2 id="voice-verdict"></h2>
+    <p id="voice-note"></p>
+    <p class="mono small" id="voice-detail"></p>
+    <p id="voice-highlight" class="highlighted"></p>
+  </div>
+</div>
+
+<h3>Guidelines</h3>
+<div class="do-dont">
+  <div class="do"><h4>Do</h4><p>"We expect to see improvement in the back half."</p></div>
+  <div class="dont"><h4>Don't</h4><p>"Sales are down."</p></div>
+  <div class="do"><h4>Do</h4><p>"We're right-sizing to accelerate our growth story."</p></div>
+  <div class="dont"><h4>Don't</h4><p>"We're laying people off."</p></div>
+</div>
+
+<p class="truth-note">What actually happened: FinBERT decides whether the sentence sounds positive,
+  neutral or negative. Then hedge words like "may" and "anticipate" add points, and so do buzzwords
+  like "synergy". The small print under each score says which engine answered.</p>
+
+<h2>Mood-based interface</h2>
+<p>The app changes how it looks depending on the news. Paste a headline, or grab a random real one,
+  and FinBERT decides whether you get confetti or a pep talk.</p>
+<div class="neobank-layout">
+  <div class="neobank-input">
+    <textarea id="nb-input" rows="3">Shares surge after record quarterly profit beats expectations</textarea>
+    <div class="examples">
+      Try:
+      <button class="chip-btn" data-text="Shares plunge after company misses earnings and announces layoffs">Bad day</button>
+      <button class="chip-btn" data-text="Central bank holds interest rates steady">Meh day</button>
+      <button class="chip-btn" data-text="Stock hits all-time high on strong AI demand">Great day</button>
+    </div>
+    <button id="nb-go" class="btn btn-primary">Send to app</button>
+    <button id="nb-random" class="btn btn-ghost">Random real headline</button>
+    <p id="nb-readout" class="mono small"></p>
+  </div>
+
+  <div class="phone">
+    <div class="phone-screen" id="phone-screen">
+      <div class="app-top"><span>9:41</span><span>●●● 5G</span></div>
+      <p class="app-hello">Hi, Investor 👋</p>
+      <div class="app-card" id="app-card">
+        <p class="app-emoji" id="app-emoji">✨</p>
+        <h3 id="app-title">Your market moment</h3>
+        <p id="app-body">Send a headline to see how we feel about it.</p>
+      </div>
+      <p class="app-headline" id="app-headline"></p>
+      <button class="app-cta" id="app-cta">Keep investing</button>
+    </div>
+  </div>
+</div>
+
+<p class="truth-note" id="nb-truth">What actually happened: the app only looks at the headline's
+  sentiment label. It has no idea what's in your account.</p>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/confetti.browser.js') }}"></script>
+<script src="{{ url_for('static', filename='js/voice.js') }}"></script>
+<script src="{{ url_for('static', filename='js/neobank.js') }}"></script>
+{% endblock %}

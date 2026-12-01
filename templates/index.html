@@ -2,18 +2,49 @@
 {% block title %}Overview{% endblock %}
 {% block body_class %}page-home{% endblock %}
 {% block content %}
+{% set names = {"honest": "Honest", "investor_day": "Investor Day", "earnings_miss": "Earnings Miss", "layoff_week": "Layoff Week"} %}
 <section class="hero">
   <p class="eyebrow">A satirical design system for finance</p>
   <h1 class="display">Numbers that need<br>to feel <span class="accent pixel">better.</span></h1>
-  <p class="lede">Material Weakness is a fake design system, the kind of brand guidelines site a
-    fintech company would publish. Every rule is about making financial data look better than it is.
-    The joke runs on real things, though: actual stock prices and two machine learning models.</p>
+  <p class="claim">The claim: the way a number is designed changes what people believe about it.</p>
+  <p class="lede">Money has always been designed. Banks built marble lobbies so people would trust
+    them with their savings, and trading terminals look dense on purpose, because looking complicated
+    reads as expertise. Fintech apps went the other way, with soft colors and confetti when you buy a
+    stock. Material Weakness is a fake design system that writes down the rules behind all of it.</p>
   <div class="hero-actions">
-    <a class="btn btn-primary" href="{{ url_for('spin') }}">Try the Spin Dashboard →</a>
-    <a class="btn btn-ghost" href="{{ url_for('foundations') }}">[ See the colors ]</a>
+    <a class="btn btn-primary" href="{{ url_for('experiment_page') }}">Take the 20-second test →</a>
+    <a class="btn btn-ghost" href="{{ url_for('spin') }}">[ Open the Spin Dashboard ]</a>
   </div>
   <pre class="ascii-field hero-field" data-rows="16" data-trend="up" data-seed="22" aria-hidden="true"></pre>
 </section>
+
+<section class="idea">
+  <p class="eyebrow">The idea</p>
+  <p>Every big company now has a design system, a site that documents its colors, type, components and
+    tone of voice. In finance, those choices decide how money feels before anyone reads a number. A
+    cropped date range or a friendly "Take a breath" message can make the same stock look like a great
+    buy or nothing to worry about.</p>
+  <p>Material Weakness is one of these sites, except it says the quiet part out loud. Its guidelines
+    include rules like "Y-axes should start wherever the story starts." Each page turns one rule into a
+    working component built on real stock prices and real finance headlines, and each one ends with a
+    "What actually happened" note showing the plain numbers. The experiment then checks whether the
+    rules actually change what people would do with their money.</p>
+</section>
+
+{% set b = exp.investor_vs_honest.buy %}
+{% if b.difference is not none %}
+<section>
+  <p class="eyebrow">What we found so far</p>
+  <div class="stat-row">
+    {% if b.difference is not none %}
+    <div class="stat"><span>People: "would you buy", Investor Day minus Honest</span>
+      <strong>{{ "%+.2f"|format(b.difference) }}</strong>
+      <p>{{ exp.total }} answers{% if b.p_value is not none %}, p = {{ b.p_value }}{% endif %} ·
+        <a href="{{ url_for('experiment_page', results=1) }}">details</a></p></div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
 
 <section class="folders-section">
   <p class="eyebrow center">The pages</p>
@@ -22,11 +53,10 @@
 
   <div class="folders">
     {% set folders = [
-      ("foundations", "01 / Foundations", "Color & type", "The brand colors, sized by data. FinBERT reads a few hundred real finance tweets, and each color gets as much room as its mood got.", "300 labeled finance tweets from Hugging Face", "FinBERT, checked against the human labels", "aqua"),
-      ("voice", "02 / Voice & Tone", "Voice & Tone", "Paste a sentence and find out if it's vague enough to publish. Hedge words and buzzwords earn points, and plain facts lose them.", "Whatever you type", "FinBERT plus a list of hedges and buzzwords", "sage"),
-      ("spin", "03 / Spin Dashboard", "Spin Dashboard", "Pick a stock and a mood. Investor Day crops the dates to the best stretch and squeezes the y-axis, then draws an AI forecast on top.", "Daily stock prices from Yahoo Finance", "A small PyTorch forecaster, plus FinBERT if you type a headline", "blue"),
-      ("neobank", "04 / Neobank Mode", "Neobank Mode", "Give it a headline and a fake fintech app reacts. Good news gets confetti. Bad news gets a purple affirmation and a hint to close the app.", "Your headline, or a random real tweet from the dataset", "FinBERT", "lilac"),
-      ("terminal", "05 / Terminal vs. App", "Terminal vs. App", "The same stock shown twice. The terminal shows everything, while the app shows one big number from whichever time period looks best.", "Daily stock prices", "The forecaster's guess for tomorrow", "peach"),
+      ("spin", "01", "Spin Dashboard", "Pick a stock and a mood. Investor Day crops the dates to the best stretch and squeezes the y-axis, then draws an AI forecast on top. Each version lists the tricks it used.", "Daily stock prices from Yahoo Finance", "A PyTorch forecaster", "blue"),
+      ("experiment_page", "02", "Would you buy it?", "Each visitor sees one version of the same chart, with the name hidden, and says whether they'd buy. Then everyone's answers are compared.", "Answers from visitors, saved in SQLite", "A permutation test", "aqua"),
+      ("terminal", "03", "Terminal vs. App", "The same stock shown twice. The terminal shows everything, while the app shows one big number from whichever time period looks best.", "Daily stock prices", "The forecaster's guess for tomorrow", "peach"),
+      ("rules", "04", "Design rules", "The house style: colors sized by the mood of real finance tweets, a voice checker that rewards hedging, and an app screen that changes with the news.", "Twitter Financial News Sentiment", "FinBERT", "lilac"),
     ] %}
     {% for endpoint, tab, title, body, start, take, color in folders %}
       <article class="folder folder-{{ color }}" style="--i: {{ loop.index0 }}">

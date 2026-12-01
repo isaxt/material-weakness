@@ -1,0 +1,36 @@
+{# results section, shown on the experiment page after you answer #}
+{% set names = {"honest": "Honest", "investor_day": "Investor Day", "earnings_miss": "Earnings Miss", "layoff_week": "Layoff Week"} %}
+<h2 id="results">Results</h2>
+{% set inv = exp.investor_vs_honest %}
+<div class="stat-row">
+  <div class="stat"><span>Answers so far</span><strong>{{ exp.total }}</strong>
+    <p>{% if not done %}<a href="{{ url_for('experiment_page') }}">Take the test</a> · {% endif %}<a href="{{ url_for('results_csv') }}">Download the answers as CSV</a></p></div>
+  <div class="stat"><span>Buy score, Investor Day minus Honest</span>
+    <strong>{{ "%+.2f"|format(inv.buy.difference) if inv.buy.difference is not none else "n/a" }}</strong>
+    <p>{% if inv.buy.p_value is not none %}p = {{ inv.buy.p_value }} (permutation test){% else %}Needs at least 2 answers in each group{% endif %}</p></div>
+  <div class="stat"><span>"How did it do?", Investor Day minus Honest</span>
+    <strong>{{ "%+.2f"|format(inv.perceived.difference) if inv.perceived.difference is not none else "n/a" }}</strong>
+    <p>{% if inv.perceived.p_value is not none %}p = {{ inv.perceived.p_value }} (permutation test){% else %}Needs at least 2 answers in each group{% endif %}</p></div>
+</div>
+
+<table class="data">
+  <thead><tr><th>Version seen</th><th>People</th><th>Avg. buy (1 to 5)</th><th>Would likely buy (4 or 5)</th><th>Avg. "how did it do" (1 to 5)</th></tr></thead>
+  <tbody>
+  {% for r in exp.by_mood %}
+    <tr><td>{{ names[r.mood] }}</td><td class="num">{{ r.n }}</td>
+      <td class="num">{{ r.buy_mean if r.buy_mean is not none else "–" }}</td>
+      <td class="num">{{ "%.0f%%"|format(r.buy_share_4plus * 100) if r.buy_share_4plus is not none else "–" }}</td>
+      <td class="num">{{ r.perceived_mean if r.perceived_mean is not none else "–" }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<div class="chart-wrap" style="height: 260px; margin-top: 18px;"><canvas id="buy-chart"></canvas></div>
+
+<p class="truth-note">How to read this: the permutation test shuffles who was in which group 10,000
+  times and counts how often a gap this big shows up by chance. A p-value under 0.05 is the usual bar.
+  With a class-sized sample (a few dozen people), only a big effect will clear it, so treat small
+  differences as a hint.</p>
+
+
+
+<script id="exp-data" type="application/json">{{ exp | tojson }}</script>

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Would you buy it?{% endblock %}
+{% block body_class %}page-experiment{% endblock %}
+{% block content %}
+<p class="eyebrow">Experiment</p>
+<h1>Would you buy it?</h1>
+
+{% if exp %}
+  {% if done %}<p class="lede">Thanks for answering! Each person only gets one chart, so the groups
+    stay independent. Here's how everyone answered so far.</p>{% endif %}
+  {% include "_results.html" %}
+
+{% elif not spec %}
+  <p class="lede">There's no price data yet. Run <code>python3 start.py</code> first.</p>
+
+{% else %}
+  <p class="lede">Here's a chart of one stock. The name is hidden on purpose. Take a look and answer
+    two quick questions. It takes about 20 seconds.</p>
+
+  <section id="dashboard" class="dashboard palette-{{ spec.palette }}">
+    <header>
+      <h2>{{ spec.headline }}</h2>
+      <p>{{ spec.subhead }}</p>
+    </header>
+    <div class="kpis">
+      {% for k in spec.kpis %}<div class="kpi"><span>{{ k.label }}</span><strong>{{ k.value }}</strong></div>{% endfor %}
+    </div>
+    <div class="chart-wrap"><canvas id="exp-chart"></canvas></div>
+  </section>
+
+  <form id="exp-form">
+    <div class="question">
+      <h3>How likely would you be to buy this stock?</h3>
+      <div class="likert">
+        {% for v, label in [(1, "1 · Very unlikely"), (2, "2"), (3, "3 · Not sure"), (4, "4"), (5, "5 · Very likely")] %}
+          <label><input type="radio" name="buy" value="{{ v }}" required><span>{{ label }}</span></label>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="question">
+      <h3>Over the time shown, how did this stock do?</h3>
+      <div class="likert">
+        {% for v, label in [(1, "1 · Way down"), (2, "2 · A bit down"), (3, "3 · About flat"), (4, "4 · A bit up"), (5, "5 · Way up")] %}
+          <label><input type="radio" name="perceived" value="{{ v }}" required><span>{{ label }}</span></label>
+        {% endfor %}
+      </div>
+    </div>
+    <p><button class="btn btn-primary" type="submit">Submit</button> <span id="exp-error" class="small"></span></p>
+  </form>
+
+  <section id="reveal" class="reveal hidden">
+    <h2 id="reveal-title"></h2>
+    <p id="reveal-body"></p>
+    <ul id="reveal-tricks"></ul>
+    <a class="btn btn-primary" href="{{ url_for('experiment_page') }}">See everyone's answers →</a>
+  </section>
+
+  <script id="exp-spec" type="application/json">{{ spec | tojson }}</script>
+{% endif %}
+
+<p class="truth-note">What actually happened: every visitor is randomly shown one of three versions
+  of the same stock's chart (Honest, Investor Day or Earnings Miss). Comparing the groups shows whether
+  the design alone moves people's answers. Answers are saved in a local SQLite file with no names
+  or IP addresses.</p>
+{% endblock %}
+{% block scripts %}
+{% if exp %}<script src="{{ url_for('static', filename='js/results.js') }}"></script>{% endif %}
+{% if spec %}
+<script src="{{ url_for('static', filename='js/spinchart.js') }}"></script>
+<script src="{{ url_for('static', filename='js/experiment.js') }}"></script>
+{% endif %}
+{% endblock %}
