@@ -18,6 +18,24 @@
   <pre class="ascii-field hero-field" data-rows="16" data-trend="up" data-seed="22" aria-hidden="true"></pre>
 </section>
 
+<section class="start-here">
+  <p class="eyebrow">Start here</p>
+  <h2>Four things to try, about three minutes total</h2>
+  <ol class="howto-steps">
+    <li><a href="{{ url_for('experiment_page') }}">Take the test</a> first, before you see how the
+      charts work. You'll get one chart and two questions.</li>
+    <li>Open the <a href="{{ url_for('spin') }}">Spin Dashboard</a> and click through the four moods.
+      The prices never change, only the way they're drawn. You can also type a headline like
+      "Shares plunge after company misses earnings" and let FinBERT pick the mood.</li>
+    <li>On <a href="{{ url_for('terminal') }}">Terminal vs. App</a>, flip between the two buttons.</li>
+    <li>On <a href="{{ url_for('rules') }}">Design rules</a>, paste a sentence into the voice checker and
+      see whether it's vague enough to publish. Plain bad news scores low, and a line like "We
+      anticipate continued momentum" scores much better.</li>
+  </ol>
+  <p class="small">Nothing you type is saved. The only thing the site keeps is your two answers on
+    the test, with no name attached.</p>
+</section>
+
 <section class="idea">
   <p class="eyebrow">The idea</p>
   <p>Every big company now has a design system, a site that documents its colors, type, components and

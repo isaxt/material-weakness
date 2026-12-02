@@ -8,6 +8,17 @@
   they're shown changes. You can also type a headline and let FinBERT pick the mood.</p>
 <pre class="ascii-field ascii-strip" data-rows="5" data-trend="up" data-seed="31" aria-hidden="true"></pre>
 
+<div class="howto">
+  <p class="howto-label">How to use this page</p>
+  <ol class="howto-steps">
+    <li>Pick a stock from the menu.</li>
+    <li>Click through the moods. Honest is the plain version. The other three each use a different
+      trick, and the list under the chart says which.</li>
+    <li>Or type a finance headline and press Enter. FinBERT decides whether it sounds like good or bad
+      news, then picks the mood that would spin it best.</li>
+  </ol>
+</div>
+
 <div class="controls">
   <label>Ticker
     <select id="ticker">
@@ -22,8 +33,14 @@
 </div>
 
 <div class="headline-box">
-  <input id="headline" type="text" placeholder="Or paste a news headline, e.g. &quot;Company misses earnings, cuts guidance&quot;">
+  <input id="headline" type="text" placeholder="Type a finance headline and press Enter">
   <button id="headline-go" class="btn btn-ghost">Let FinBERT pick</button>
+  <div class="examples">
+    Try:
+    <button class="chip-btn" data-text="Company beats earnings and raises its forecast">Good news</button>
+    <button class="chip-btn" data-text="Shares plunge after company misses earnings and cuts its forecast">Bad news</button>
+    <button class="chip-btn" data-text="Central bank holds interest rates steady">Nothing much</button>
+  </div>
   <p id="sentiment-readout" class="mono small"></p>
 </div>
 

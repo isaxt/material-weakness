@@ -49,6 +49,9 @@ document.querySelectorAll('.mood').forEach((btn) => {
 });
 $('ticker').addEventListener('change', () => loadSpin());
 $('headline-go').addEventListener('click', () => loadSpin($('headline').value.trim()));
+// example headlines: fill the box and run
+document.querySelectorAll('.headline-box .chip-btn').forEach((b) =>
+  b.addEventListener('click', () => { $('headline').value = b.dataset.text; loadSpin(b.dataset.text); }));
 $('headline').addEventListener('keydown', (e) => { if (e.key === 'Enter') loadSpin(e.target.value.trim()); });
 
 loadSpin();

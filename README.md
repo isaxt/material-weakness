@@ -16,6 +16,10 @@ python3 start.py
 
 That one command installs what's missing and downloads the data and models. Then it builds the color palette and opens the site at http://127.0.0.1:5050. The first run takes a few minutes because FinBERT is about 440 MB. After that it starts in a few seconds. Press Ctrl+C to stop it.
 
+## Using the site
+
+The home page has a short "Start here" guide, and each page opens with a blue box explaining what to do there. The best order is to take the test first, before seeing how the charts are built, then try the Spin Dashboard. Every text box has example buttons, so you can try everything without typing. Nothing you type is saved, only your two answers on the test.
+
 ## The idea
 
 Money has always been designed. Banks built marble lobbies so people would trust them with their savings. Annual reports open with calm photos and one big confident number. Trading terminals look dense on purpose, because looking complicated reads as expertise. Fintech apps went the other way, with soft colors, rounded cards, friendly copy and confetti when you buy a stock. Each style is a way of telling you how to feel about money before you've read a single number.

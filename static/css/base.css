@@ -205,6 +205,18 @@ select { font: 500 14px var(--mono); padding: 8px 12px; border-radius: 8px; bord
 .evidence-box h3::before { content: '> '; }
 .evidence-box p { margin: 6px 0; line-height: 1.6; font-size: 14.5px; }
 
+/* ---------- onboarding ---------- */
+.howto { margin: 18px 0 24px; padding: 16px 20px; background: var(--blue-tint); border-radius: var(--radius); max-width: 760px; }
+.howto p { margin: 6px 0; line-height: 1.6; }
+.howto-label { font: 500 11.5px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--blue); margin: 0 0 6px !important; }
+.howto-steps { margin: 6px 0; padding-left: 22px; line-height: 1.6; }
+.howto-steps li { margin: 4px 0; }
+.howto-steps a, .start-here a { color: var(--blue); }
+.start-here { max-width: 760px; margin: 8px 0 40px; }
+.start-here h2 { margin: 4px 0 12px; }
+.start-here .howto-steps { font-size: 16.5px; }
+.headline-box .examples { grid-column: 1 / -1; margin: 0; }
+
 /* ---------- home: the idea ---------- */
 .idea { max-width: 720px; margin: 8px 0 40px; }
 .idea p:not(.eyebrow) { font-size: 17px; line-height: 1.65; }

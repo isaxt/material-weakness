@@ -8,6 +8,12 @@
   Weakness's, and each one is built to make financial news feel better than it is.</p>
 <pre class="ascii-field ascii-strip" data-rows="5" data-trend="flat" data-seed="5" aria-hidden="true"></pre>
 
+<div class="howto">
+  <p class="howto-label">How to use this page</p>
+  <p>Scroll down to the two tools. The voice checker scores any sentence you paste in, and the phone
+    at the bottom reacts to any finance headline. Both have example buttons if you don't want to type.</p>
+</div>
+
 <h2>Color</h2>
 <p>The colors are sized by data. FinBERT read a batch of real finance tweets, and each color gets as
   much of the bar as its mood got.</p>
@@ -64,13 +70,17 @@
 <h2>Voice</h2>
 <p>Material Weakness sounds confident and friendly, and it never promises anything specific. Paste a
   sentence to see if it's on brand.</p>
+<p class="small">Hedge words like "may" and "anticipate" raise the score, and so do buzzwords like
+  "synergy". Specific numbers and plain bad news lower it. Try rewriting the honest example until it
+  passes.</p>
 <div class="voice-tool">
   <textarea id="voice-input" rows="4">We anticipate continued momentum as we leverage synergies across our ecosystem, subject to macroeconomic headwinds.</textarea>
   <div class="examples">
     Try:
-    <button class="chip-btn" data-text="Revenue fell 12% and we are laying off 400 people.">An honest one</button>
-    <button class="chip-btn" data-text="We believe our disciplined capital allocation may potentially drive long-term value creation.">A perfect one</button>
-    <button class="chip-btn" data-text="Our new product is selling well.">A normal one</button>
+    <button class="chip-btn" data-text="Revenue fell 12% and we are laying off 400 people.">Plain bad news</button>
+    <button class="chip-btn" data-text="Our new product is selling well.">A normal sentence</button>
+    <button class="chip-btn" data-text="We anticipate the back half of the year may bring continued momentum.">Earnings call</button>
+    <button class="chip-btn" data-text="We believe our disciplined capital allocation may potentially drive long-term value creation.">Perfectly vague</button>
   </div>
   <button id="voice-check" class="btn btn-primary">Check voice</button>
 </div>
@@ -98,8 +108,10 @@
   like "synergy". The small print under each score says which engine answered.</p>
 
 <h2>Mood-based interface</h2>
-<p>The app changes how it looks depending on the news. Paste a headline, or grab a random real one,
-  and FinBERT decides whether you get confetti or a pep talk.</p>
+<p>The app changes how it looks depending on the news. Type any finance headline and press Send to
+  app. Good news gets confetti, and bad news gets a calm purple screen suggesting you close the app.
+  Random real headline pulls a tweet from the dataset and shows how people labeled it, so you can see
+  whether FinBERT agreed.</p>
 <div class="neobank-layout">
   <div class="neobank-input">
     <textarea id="nb-input" rows="3">Shares surge after record quarterly profit beats expectations</textarea>

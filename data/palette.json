@@ -1,36 +1,34 @@
 {
-  "source": "Twitter Financial News Sentiment (Hugging Face)",
-  "engine": "finbert",
-  "n": 300,
-  "accuracy": 0.7,
-  "baseline": 0.61,
+  "source": "Sample sentences written in 10-K style",
+  "engine": "word-list",
+  "n": 40,
   "palette": [
     {
       "name": "Guidance Green",
       "hex": "#00B37E",
-      "usage": "For headlines, growth numbers, and anything that beat last quarter.",
+      "usage": "Headlines, growth figures, anything above last quarter.",
       "label": "positive",
-      "share": 0.213,
-      "count": 64,
-      "example": "Volvo Cars posts rise in fourth-quarter profit, helped by cost cuts and sales growth"
+      "share": 0.225,
+      "count": 9,
+      "example": "We may not be able to sustain our historical rate of revenue growth."
     },
     {
       "name": "Cautious Optimism Blue",
       "hex": "#2337E6",
-      "usage": "For body copy, risk factors and forward-looking statements.",
+      "usage": "Body copy, risk factors, forward-looking statements.",
       "label": "neutral",
-      "share": 0.55,
-      "count": 165,
-      "example": "Three Things You Should Check Before Buying Avery Dennison Corporation (NYSE:AVY) For Its Dividend"
+      "share": 0.625,
+      "count": 25,
+      "example": "Our results of operations could be adversely affected by changes in general economic conditions."
     },
     {
       "name": "Write-Down Red",
       "hex": "#E5484D",
-      "usage": "Save it for competitors. If you have to use it, keep it under 8pt.",
+      "usage": "Reserved for competitors. Use sparingly, at 8pt or smaller.",
       "label": "negative",
-      "share": 0.237,
-      "count": 71,
-      "example": "Abiomed down 8% on guidance cut"
+      "share": 0.15,
+      "count": 6,
+      "example": "The company recorded an impairment charge related to goodwill in the fourth quarter."
     }
   ]
 }
