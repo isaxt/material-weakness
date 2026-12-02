@@ -41,7 +41,7 @@
     {% endfor %}
   </div>
 
-  <p class="truth-note">What actually happened: {{ palette.n }} texts from
+  <p class="truth-note">{{ palette.n }} texts from
     <em>{{ palette.source }}</em>, scored by
     {{ "FinBERT (ProsusAI/finbert)" if palette.engine == "finbert" else "a backup word list, because FinBERT wasn't downloaded" }}.
     {% if palette.accuracy %}People had already labeled these tweets, and {{ "FinBERT" if palette.engine == "finbert" else "the word list" }} agreed with them
@@ -103,13 +103,13 @@
   <div class="dont"><h4>Don't</h4><p>"We're laying people off."</p></div>
 </div>
 
-<p class="truth-note">What actually happened: FinBERT decides whether the sentence sounds positive,
+<p class="truth-note">FinBERT decides whether the sentence sounds positive,
   neutral or negative. Then hedge words like "may" and "anticipate" add points, and so do buzzwords
   like "synergy". The small print under each score says which engine answered.</p>
 
 <h2>Mood-based interface</h2>
 <p>The app changes how it looks depending on the news. Type any finance headline and press Send to
-  app. Good news gets confetti, and bad news gets a calm purple screen suggesting you close the app.
+  app. Good news gets confetti, and bad news gets a calm pale screen suggesting you close the app.
   Random real headline pulls a tweet from the dataset and shows how people labeled it, so you can see
   whether FinBERT agreed.</p>
 <div class="neobank-layout">
@@ -129,9 +129,9 @@
   <div class="phone">
     <div class="phone-screen" id="phone-screen">
       <div class="app-top"><span>9:41</span><span>●●● 5G</span></div>
-      <p class="app-hello">Hi, Investor 👋</p>
+      <p class="app-hello">Hi, Investor</p>
       <div class="app-card" id="app-card">
-        <p class="app-emoji" id="app-emoji">✨</p>
+        <p class="app-emoji" id="app-emoji">[*]</p>
         <h3 id="app-title">Your market moment</h3>
         <p id="app-body">Send a headline to see how we feel about it.</p>
       </div>
@@ -141,7 +141,7 @@
   </div>
 </div>
 
-<p class="truth-note" id="nb-truth">What actually happened: the app only looks at the headline's
+<p class="truth-note" id="nb-truth">The app only looks at the headline's
   sentiment label. It has no idea what's in your account.</p>
 {% endblock %}
 {% block scripts %}

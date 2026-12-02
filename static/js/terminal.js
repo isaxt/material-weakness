@@ -55,7 +55,7 @@ async function load() {
       scales: { x: { display: false }, y: { display: false } } },
   });
 
-  $('t-truth').textContent = `What actually happened: the App view picked "${s.best_period}" because it was the best-looking of six periods (${Object.entries(s.changes).map(([k, v]) => `${k} ${signed(v)}`).join(', ')}). It also hides the ${s.max_drawdown_pct}% max drawdown and ${s.vol_annual_pct}% annualized volatility.`;
+  $('t-truth').textContent = `The App view picked "${s.best_period}" because it was the best-looking of six periods (${Object.entries(s.changes).map(([k, v]) => `${k} ${signed(v)}`).join(', ')}). It also hides the ${s.max_drawdown_pct}% max drawdown and ${s.vol_annual_pct}% annualized volatility.`;
 }
 
 document.querySelectorAll('[data-view]').forEach((btn) => btn.addEventListener('click', () => {

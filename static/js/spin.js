@@ -36,7 +36,7 @@ function render(spec) {
   $('tricks-box').classList.toggle('hidden', spec.tricks.length === 0);
   $('tricks').innerHTML = spec.tricks.map((t) => `<li>${t}</li>`).join('');
   const t = spec.truth;
-  let truth = `What actually happened: ${spec.ticker} went from $${t.start_price} (${t.start_date}) to $${t.end_price} (${t.end_date}), ${t.total_change_pct > 0 ? '+' : ''}${t.total_change_pct}% overall and ${t.last_month_change_pct > 0 ? '+' : ''}${t.last_month_change_pct}% in the last month.`;
+  let truth = `${spec.ticker} went from $${t.start_price} (${t.start_date}) to $${t.end_price} (${t.end_date}), ${t.total_change_pct > 0 ? '+' : ''}${t.total_change_pct}% overall and ${t.last_month_change_pct > 0 ? '+' : ''}${t.last_month_change_pct}% in the last month.`;
   if (spec.model) {
     const naive = Math.max(spec.model.up_day_share, 1 - spec.model.up_day_share) * 100;
     truth += ` The "AI outlook" model gets next-day direction right ${(spec.model.direction_accuracy * 100).toFixed(1)}% of the time on held-out data, versus ${naive.toFixed(1)}% for always guessing the more common direction. Its test MSE is ${spec.model.test_mse} vs. ${spec.model.baseline_mse} for always predicting the average return (lower is better).`;

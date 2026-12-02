@@ -5,17 +5,17 @@
 
   const REACTIONS = {
     positive: {
-      cls: 'mood-positive', emoji: '🎉', title: 'Nice!',
+      cls: 'mood-positive', emoji: '[▲]', title: 'Nice!',
       body: 'The market is up and so are you. Maybe treat yourself to another trade?',
-      cta: 'Buy more ✨',
+      cta: 'Buy more',
     },
     neutral: {
-      cls: 'mood-neutral', emoji: '🧘', title: 'Steady as she goes',
+      cls: 'mood-neutral', emoji: '[=]', title: 'Steady as she goes',
       body: 'Nothing much happening. Have you tried our new crypto round-ups?',
       cta: 'Explore features',
     },
     negative: {
-      cls: 'mood-negative', emoji: '💜', title: 'Take a breath',
+      cls: 'mood-negative', emoji: '[~]', title: 'Take a breath',
       body: "Markets go up and down. You're more than your portfolio. Maybe close the app for today?",
       cta: 'Read an affirmation',
     },
@@ -40,7 +40,7 @@
       `${s.source}: positive ${pct('positive')} · neutral ${pct('neutral')} · negative ${pct('negative')} → ${s.label}`;
 
     if (s.label === 'positive' && window.confetti) {
-      confetti({ particleCount: 140, spread: 80, origin: { x: 0.72, y: 0.4 } });
+      confetti({ particleCount: 140, spread: 80, origin: { x: 0.72, y: 0.4 }, colors: ['#2337E6', '#1626B8', '#6F7DF0', '#EAEEFD', '#FFFFFF'] });
     }
   }
 

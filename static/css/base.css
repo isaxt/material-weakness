@@ -127,8 +127,9 @@ h3 { letter-spacing: -0.02em; font-weight: 700; }
 .principles { margin-top: 64px; }
 .principles-tree { font-family: var(--mono); font-size: 14px; line-height: 1.9; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; overflow-x: auto; }
 
-.truth-note { margin-top: 44px; padding: 14px 18px; border: 1px dashed var(--line); border-left: 3px solid var(--blue); background: var(--surface); font-size: 13px; color: var(--muted); line-height: 1.65; border-radius: 0 8px 8px 0; }
-.truth-note::before { content: '# '; font-family: var(--mono); color: var(--blue); }
+.truth-note { margin-top: 44px; padding: 16px 20px; background: var(--blue-tint); border-radius: var(--radius); font-size: 14px; color: var(--ink); line-height: 1.65; }
+.truth-note::before { content: 'What actually happened'; display: block; margin-bottom: 6px; font: 500 11.5px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--blue); }
+.truth-note:empty { display: none; }
 
 /* ---------- 404 ---------- */
 .notfound { min-height: 70vh; display: grid; place-content: center; text-align: center; gap: 10px; }
@@ -248,19 +249,19 @@ table.data td.num { font-family: var(--mono); }
 .neobank-layout { display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: start; margin-top: 24px; }
 .phone { width: 320px; height: 620px; border-radius: 48px; background: #111; padding: 12px; box-shadow: 0 30px 60px rgba(35,55,230,.22); }
 .phone-screen { height: 100%; border-radius: 38px; padding: 22px 20px; display: flex; flex-direction: column; color: #fff; transition: background .5s;
-  background: linear-gradient(170deg, #7B5CFF, #C85CFF 60%, #FF7AB8); font-family: var(--font); }
-.phone-screen.mood-positive { background: linear-gradient(170deg, #00C389, #7B5CFF 70%, #FF7AB8); }
-.phone-screen.mood-negative { background: linear-gradient(170deg, #EFE7FF, #FCE8F1); color: #4B3B6B; }
-.phone-screen.mood-neutral { background: linear-gradient(170deg, #8FA7FF, #B9A6E8); }
+  background: linear-gradient(170deg, var(--blue) 0%, #6F7DF0 55%, var(--blue-tint) 100%); font-family: var(--font); }
+.phone-screen.mood-positive { background: linear-gradient(170deg, #1626B8 0%, var(--blue) 45%, var(--blue-tint) 100%); }
+.phone-screen.mood-neutral { background: linear-gradient(170deg, #5566EC 0%, #A9B4F6 60%, var(--blue-tint) 100%); }
+.phone-screen.mood-negative { background: linear-gradient(170deg, var(--blue-tint) 0%, #FFFFFF 100%); color: var(--blue-ink); }
 .app-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; opacity: .85; }
 .app-hello { font-size: 22px; font-weight: 600; margin: 28px 0 18px; }
 .app-card { background: rgba(255,255,255,.18); backdrop-filter: blur(8px); border-radius: 26px; padding: 22px; text-align: center; }
-.mood-negative .app-card { background: rgba(255,255,255,.75); }
-.app-emoji { font-size: 48px; margin: 0; }
+.mood-negative .app-card { background: rgba(255,255,255,.8); border: 1px solid #D5DCFA; }
+.app-emoji { font: 500 34px var(--mono); margin: 0; letter-spacing: .04em; }
 .app-card h3 { font-size: 24px; margin: 8px 0; font-family: var(--font); }
 .app-card p { line-height: 1.5; margin: 0; }
 .app-headline { font-size: 12px; opacity: .8; margin: 16px 4px; font-style: italic; }
-.app-cta { margin-top: auto; border: 0; border-radius: 999px; padding: 16px; font: 600 16px var(--font); background: #fff; color: #5B3BD6; }
+.app-cta { margin-top: auto; border: 0; border-radius: 999px; padding: 16px; font: 600 16px var(--font); background: var(--blue); color: #fff; }
 
 /* ---------- terminal vs app ---------- */
 .terminal-view { background: #000; color: #FFB000; font-family: var(--mono); border-radius: 8px; padding: 14px; font-size: 13px; }
