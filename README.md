@@ -1,10 +1,8 @@
 # Material Weakness
 
-*A design language with known deficiencies.*
-
 Material Weakness is a satirical design system for finance. It looks like the brand guidelines site a fintech company would publish, except every rule is about making financial numbers look better than they are.
 
-The project makes one claim: **the way a number is designed changes what people believe about it.** The site applies its design rules to real stock charts, then tests them on people with a small experiment.
+The project focuses on one claim, the way a number is designed changes what people believe about it. The site applies its design rules to real stock charts, then tests them on people with a small experiment.
 
 It's a Flask app, built as the final project for Python: Data Science.
 
@@ -14,7 +12,7 @@ It's a Flask app, built as the final project for Python: Data Science.
 python3 start.py
 ```
 
-That one command installs what's missing and downloads the data and models. Then it builds the color palette and opens the site at http://127.0.0.1:5050. The first run takes a few minutes because FinBERT is about 440 MB. After that it starts in a few seconds. Press Ctrl+C to stop it.
+The one command installs what's missing and downloads the data and models. Then it builds the color palette and opens the site at http://127.0.0.1:5050. The first run takes a few minutes because FinBERT is about 440 MB. After that it starts in a few seconds. 
 
 ## Using the site
 
