@@ -1,6 +1,6 @@
 """Train the PyTorch forecaster on every CSV in data/prices/ and save it to models/.
 
-start.py runs this for you. The weights are saved as models/forecaster.npz so the website can
+start.py runs this. The weights are saved as models/forecaster.npz so the website can
 run the model with NumPy (ml/forecast.py), even where PyTorch isn't installed.
 
 Same steps as class: tensors -> scale -> DataLoader -> model -> loss + optimizer -> training loop

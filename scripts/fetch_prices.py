@@ -28,7 +28,9 @@ for ticker in TICKERS:
     if df is None or df.empty:
         print(f"      {ticker}: no data returned")
         continue
-    #newer yfinance returns two-level column names; keep the first level
+    
+    #newer yfinance returns two-level column names
+    # keeps the first level
     df.columns = [c[0] if isinstance(c, tuple) else c for c in df.columns]
     df = df.reset_index().rename(columns=str.lower)
     df = df[["date", "open", "high", "low", "close", "volume"]]

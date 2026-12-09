@@ -15,7 +15,7 @@ OUT = Path(__file__).resolve().parent.parent / "data" / "prices" / "ACME.csv"
 rng = np.random.default_rng(22)
 dates = pd.bdate_range("2023-01-02", periods=750)  #about 3 years of trading days
 
-#random walk with a small upward drift, a crash in the middle, and a recovery
+#random walk with a small upward drift, a crash in the middle + a recovery
 returns = rng.normal(0.0004, 0.018, len(dates))
 returns[380:420] -= 0.012   #a bad stretch to spin
 returns[600:640] += 0.006   #a rally to cherry-pick
